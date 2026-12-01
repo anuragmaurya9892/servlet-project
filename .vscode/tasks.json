@@ -1,0 +1,54 @@
+{
+    "version": "2.0.0",
+    "options": {
+        "shell": {
+            "executable": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-Command"
+            ]
+        }
+    },
+    "tasks": [
+        {
+            "label": "Maven: Build WAR",
+            "type": "shell",
+            "command": "mvn clean package",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$javac"
+            ]
+        },
+        {
+            "label": "Tomcat: Build & Deploy WAR",
+            "type": "shell",
+            "command": "mvn package; Copy-Item -Force target\\servlet-project.war C:\\apache-tomcat-10.1.60\\webapps\\servlet-project.war",
+            "problemMatcher": [
+                "$javac"
+            ]
+        },
+        {
+            "label": "Tomcat: Start (Foreground)",
+            "type": "shell",
+            "command": "$env:CATALINA_HOME='C:\\apache-tomcat-10.1.60'; & 'C:\\apache-tomcat-10.1.60\\bin\\catalina.bat' run",
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "Tomcat: Start (Debug JPDA 8000)",
+            "type": "shell",
+            "command": "$env:CATALINA_HOME='C:\\apache-tomcat-10.1.60'; & 'C:\\apache-tomcat-10.1.60\\bin\\catalina.bat' jpda run",
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "Tomcat: Stop",
+            "type": "shell",
+            "command": "$env:CATALINA_HOME='C:\\apache-tomcat-10.1.60'; & 'C:\\apache-tomcat-10.1.60\\bin\\shutdown.bat'",
+            "problemMatcher": []
+        }
+    ]
+}

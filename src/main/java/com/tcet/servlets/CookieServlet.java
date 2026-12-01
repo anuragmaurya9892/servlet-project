@@ -48,7 +48,7 @@ public class CookieServlet extends HttpServlet {
                     : "<p>Welcome back, " + user + "!</p>");
         }
 
-        out.println("<p><a href='cookie?action=set&name=Khushi'>set</a> | "
+        out.println("<p><a href='cookie?action=set&name=Student'>set</a> | "
                 + "<a href='cookie?action=read'>read</a> | "
                 + "<a href='cookie?action=delete'>delete</a></p>");
     }
